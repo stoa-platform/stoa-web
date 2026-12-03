@@ -6,9 +6,9 @@ const xml = (value: string) => value.replace(/[&<>"']/g, character => xmlEscapes
 
 export const GET: APIRoute = ({ site }) => {
   const entries = (['en', 'fr'] as const).map((lang) => {
-    const { canonical, schema } = tutorial(lang, site!);
+    const { watchUrl, schema } = tutorial(lang, site!);
     return `  <url>
-    <loc>${xml(canonical)}</loc>
+    <loc>${xml(watchUrl)}</loc>
     <video:video>
       <video:thumbnail_loc>${xml(schema.thumbnailUrl)}</video:thumbnail_loc>
       <video:title>${xml(schema.name)}</video:title>
