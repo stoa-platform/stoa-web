@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import RestMcpVideo from './RestMcpVideo.astro';
+import { getLangFromUrl, getLocalizedHref } from '../i18n/utils';
+import { tutorial } from '../data/rest-mcp-tutorial';
+
+const lang = getLangFromUrl(Astro.url);
+const t = tutorial(lang, Astro.site!);
+const videoJson = JSON.stringify({ ...t.schema, url: t.watchUrl }).replace(/</g, '\\u003c');
+---
+
+<Layout title={t.videoTitle} description={t.videoDescription} image={t.schema.thumbnailUrl}>
+  <script slot="head" type="application/ld+json" is:inline set:html={videoJson}></script>
+  <a class="skip" href="#video-main">{t.skip}</a>
+  <Header featuresHref={getLocalizedHref(lang, '/#fonctionnalites')} />
+  <main id="video-main" class="watch">
+    <h1>{t.videoTitle}</h1>
+    <RestMcpVideo lang={lang} copy={t} />
+    <p class="tutorial-link"><a href={t.path}>{t.steps} <span aria-hidden="true">→</span></a></p>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .watch {
+    width: min(100%, 49rem);
+    margin-inline: auto;
+    padding: calc(64px + clamp(1.25rem, 4vw, 2.5rem)) clamp(1rem, 4vw, 2rem) clamp(2.5rem, 6vw, 4rem);
+    color: var(--text-primary, #f0f4f3);
+  }
+
+  h1 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.7rem, 4.5vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .tutorial-link { margin-top: 1.25rem; }
+  .tutorial-link a { color: #86efac; text-decoration: underline; text-underline-offset: .16em; }
+  .skip {
+    position: fixed;
+    z-index: 2000;
+    top: .5rem;
+    left: .5rem;
+    transform: translateY(-150%);
+    padding: .5rem 1rem;
+    color: #fff;
+    background: #16372b;
+    border-radius: .4rem;
+  }
+  .skip:focus { transform: translateY(0); }
+</style>

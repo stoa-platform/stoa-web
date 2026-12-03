@@ -753,7 +753,10 @@ test('vercel.json configures /r/ rewrites and places dedicated no-store headers 
   const config = JSON.parse(await readFile('vercel.json', 'utf8'));
   assert.equal(config.framework, 'astro');
   assert.equal(config.outputDirectory, 'dist');
-  assert.equal('redirects' in config, false, 'no static redirects bypassing the function');
+  assert.deepEqual(config.redirects, [
+    { source: '/demo', destination: '/demo/', permanent: true },
+    { source: '/fr/demo', destination: '/fr/demo/', permanent: true },
+  ], 'only the exact Demo aliases redirect before the function');
 
   assert.deepEqual(config.rewrites, [
     { source: '/r/:slug', destination: '/api/r/:slug' },
