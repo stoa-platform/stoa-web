@@ -48,7 +48,12 @@ for (const [lang, prefix] of Object.entries(languages)) {
     const html = await readPage(tutorial);
     assert.ok(html.includes('href="' + watch + '"'));
     assert.ok(html.includes('data-tutorial-play'));
-    assert.ok(html.includes('https://learn.gostoa.dev/'));
+    const learnPath = lang === 'fr'
+      ? '/cours/exposer-api-rest-en-mcp'
+      : '/en/courses/expose-rest-api-as-mcp';
+    const learnUrl = new URL(learnPath, 'https://learn.gostoa.dev').href;
+    const links = Array.from(html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g), match => match[1]);
+    assert.ok(links.includes(learnUrl));
   });
 }
 
