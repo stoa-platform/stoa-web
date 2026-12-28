@@ -1,0 +1,4 @@
+Contact: mailto:security@gostoa.dev
+Expires: 2027-12-24T00:00:00Z
+Policy: https://github.com/stoa-platform/stoa/security/policy
+Canonical: https://gostoa.dev/.well-known/security.txt
